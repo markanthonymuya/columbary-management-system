@@ -1,0 +1,34 @@
+<UserControl x:Class="Columbary.Desktop.PettyCashVoucherControl" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <Grid Margin="16">
+  <Grid x:Name="Workspace">
+  <Grid.ColumnDefinitions><ColumnDefinition x:Name="EntryColumn" Width="680"/><ColumnDefinition x:Name="GutterColumn" Width="20"/><ColumnDefinition x:Name="RegisterColumn"/></Grid.ColumnDefinitions>
+  <ScrollViewer x:Name="EntryPane" VerticalScrollBarVisibility="Auto"><StackPanel>
+   <TextBlock Text="Prepare Petty Cash Voucher" Foreground="#17324D" FontWeight="SemiBold" FontSize="24"/>
+   <TextBlock Text="Memorandum record only. The expense accounts are posted when a replenishment Check Voucher is created." Foreground="#667684" Margin="0,4,0,14" TextWrapping="Wrap"/>
+   <TextBlock Text="Voucher number"/><TextBox x:Name="NumberBox" Margin="0,4,0,9"/>
+   <TextBlock Text="Date"/><DatePicker x:Name="DateBox" Margin="0,4,0,9"/>
+   <TextBlock Text="Payee"/><TextBox x:Name="PayeeBox" Margin="0,4,0,9"/>
+   <TextBlock Text="Debit Breakdown" FontSize="16" FontWeight="SemiBold" Foreground="#17324D" Margin="0,5,0,3"/>
+   <DataGrid x:Name="ExpenseGrid" Height="205" AutoGenerateColumns="False" CanUserAddRows="False" Margin="0,2,0,5">
+    <DataGrid.Columns><DataGridTextColumn Header="Description" Binding="{Binding Description,UpdateSourceTrigger=PropertyChanged}" Width="*"/><DataGridComboBoxColumn x:Name="ExpenseAccountColumn" Header="Debit Account — type code" SelectedValueBinding="{Binding AccountCode,UpdateSourceTrigger=PropertyChanged}" SelectedValuePath="Code" DisplayMemberPath="Display" EditingElementStyle="{StaticResource AccountCodeEditingComboBoxStyle}" Width="270"/><DataGridTextColumn Header="Amount" Binding="{Binding Amount,UpdateSourceTrigger=PropertyChanged,StringFormat=N2}" Width="110"/></DataGrid.Columns>
+   </DataGrid>
+   <WrapPanel><Button Content="Add Expense Line" Background="#2E5E87" Foreground="White" Click="AddLine_Click"/><Button Content="Remove Selected Line" Margin="8,3,0,3" Click="RemoveLine_Click"/></WrapPanel>
+   <TextBlock Text="Total Petty Cash Voucher Amount" FontWeight="SemiBold" Margin="0,8,0,2"/><TextBox x:Name="TotalAmountBox" IsReadOnly="True" Text="0.00" Margin="0,0,0,9"/>
+   <UniformGrid Columns="2"><Button Content="Save" Background="#2E5E87" Foreground="White" HorizontalContentAlignment="Center" Margin="0,3,5,3" Click="Save_Click"/><Button Content="Save and Print" Background="#26734D" Foreground="White" HorizontalContentAlignment="Center" Margin="5,3,0,3" Tag="print" Click="Save_Click"/></UniformGrid>
+  </StackPanel></ScrollViewer>
+  <Grid x:Name="RegisterPane" Grid.Column="2">
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+   <StackPanel Margin="0,0,0,10"><Grid Margin="0,0,0,6"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><WrapPanel><TextBlock Text="Beginning" VerticalAlignment="Center"/><DatePicker x:Name="BeginBox" Width="140" Margin="7,0,12,0"/><TextBlock Text="Ending" VerticalAlignment="Center"/><DatePicker x:Name="EndBox" Width="140" Margin="7,0,12,0"/></WrapPanel><StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right"><TextBox x:Name="SearchBox" Width="170" MinHeight="32" ToolTip="Search PCV number, payee, account, or particulars" KeyDown="SearchBox_KeyDown"/><Button Content="Search PCV" MinWidth="105" Background="#7A5A00" Foreground="White" Margin="7,0,0,0" HorizontalContentAlignment="Center" Click="Search_Click"/></StackPanel></Grid><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><WrapPanel><Button Content="View Transactions" MinWidth="140" Background="#2E5E87" Foreground="White" Click="View_Click"/><Button Content="Print Transactions" MinWidth="140" Background="#4F6475" Foreground="White" Margin="8,3,0,3" Click="PrintTransactions_Click"/><Button Content="Make Replenishment Check Voucher" Background="#7A5A00" Foreground="White" Margin="8,3,0,3" Click="Replenish_Click"/></WrapPanel><Button Grid.Column="1" Content="Prepare Petty Cash Voucher" MinWidth="190" Background="#26734D" Foreground="White" HorizontalAlignment="Right" HorizontalContentAlignment="Center" Click="Prepare_Click"/></Grid></StackPanel>
+   <UniformGrid Grid.Row="1" Columns="4" Margin="0,0,0,12">
+    <Border Background="White" BorderBrush="#D8E0E8" BorderThickness="1" Padding="12" Margin="0,0,8,0"><StackPanel><TextBlock Text="AUTHORIZED PETTY CASH FUND" FontWeight="Bold" Foreground="#667684"/><TextBlock x:Name="OpeningText" FontSize="21" FontWeight="SemiBold" Foreground="#17324D"/></StackPanel></Border>
+    <Border Background="White" BorderBrush="#D8E0E8" BorderThickness="1" Padding="12" Margin="0,0,8,0"><StackPanel><TextBlock Text="UNREPLENISHED PCVs" FontWeight="Bold" Foreground="#667684"/><TextBlock x:Name="SpentText" FontSize="21" FontWeight="SemiBold" Foreground="#A24B32"/></StackPanel></Border>
+    <Border Background="White" BorderBrush="#D8E0E8" BorderThickness="1" Padding="12" Margin="0,0,8,0"><StackPanel><TextBlock Text="EXPECTED CASH REMAINING" FontWeight="Bold" Foreground="#667684"/><TextBlock x:Name="EndingText" FontSize="21" FontWeight="SemiBold" Foreground="#26734D"/></StackPanel></Border>
+    <Border x:Name="ActionBorder" Background="#E8F5EE" BorderBrush="#D8E0E8" BorderThickness="1" Padding="12"><StackPanel><TextBlock Text="REPLENISHMENT ACTION" FontWeight="Bold" Foreground="#667684"/><TextBlock x:Name="ActionText" FontSize="16" FontWeight="Bold" Foreground="#26734D" TextWrapping="Wrap"/><TextBlock x:Name="LastReplenishmentText" FontSize="10" Foreground="#667684" TextWrapping="Wrap" Margin="0,3,0,0"/></StackPanel></Border>
+   </UniformGrid>
+   <DataGrid x:Name="VoucherGrid" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" MouseDoubleClick="VoucherGrid_DoubleClick">
+    <DataGrid.Columns><DataGridTextColumn Header="No." Binding="{Binding DocumentNumber}" Width="100"/><DataGridTextColumn Header="Date" Binding="{Binding Date}" Width="100"/><DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="90"/><DataGridTextColumn Header="Payee" Binding="{Binding Payee}" Width="150"/><DataGridTextColumn Header="Account" Binding="{Binding AccountDisplay}" Width="160"/><DataGridTextColumn Header="Particulars" Binding="{Binding Particulars}" Width="*"/><DataGridTextColumn Header="Amount" Binding="{Binding AmountDisplay}" Width="105"/><DataGridTextColumn Header="Replenishment" Binding="{Binding ReplenishmentStatus}" Width="175"/></DataGrid.Columns>
+   </DataGrid>
+  </Grid>
+  </Grid>
+ </Grid>
+</UserControl>

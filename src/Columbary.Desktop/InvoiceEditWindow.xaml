@@ -1,0 +1,9 @@
+<Window x:Class="Columbary.Desktop.InvoiceEditWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Invoice Details" Width="850" Height="570" MinWidth="720" MinHeight="480" WindowStartupLocation="CenterOwner" Background="#F4F6F9">
+ <Grid Margin="22"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <StackPanel><TextBlock x:Name="TitleText" FontSize="26" FontWeight="SemiBold" Foreground="#17324D"/><TextBlock x:Name="DonorText" Foreground="#667684" Margin="0,3,0,14"/></StackPanel>
+  <WrapPanel Grid.Row="1"><TextBlock Text="Invoice date" VerticalAlignment="Center"/><DatePicker x:Name="InvoiceDatePicker" Width="145" Margin="7,0,16,0"/><TextBlock Text="Due date" VerticalAlignment="Center"/><DatePicker x:Name="DueDatePicker" Width="145" Margin="7,0,16,0"/><TextBlock Text="Status" VerticalAlignment="Center"/><ComboBox x:Name="StatusBox" Width="120" Margin="7,0,0,0"><ComboBoxItem Content="Issued"/><ComboBoxItem Content="Paid"/></ComboBox></WrapPanel>
+  <DataGrid x:Name="LinesGrid" Grid.Row="2" Margin="0,14,0,0" AutoGenerateColumns="False" CanUserAddRows="True"><DataGrid.Columns><DataGridTextColumn Header="Account Code" Binding="{Binding AccountCode}" Width="125"/><DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="*"/><DataGridTextColumn Header="Amount" Binding="{Binding Amount}" Width="140"/></DataGrid.Columns></DataGrid>
+  <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0"><Button Content="Close" Background="#4F6475" Click="Close_Click"/><Button x:Name="SaveButton" Content="Save Invoice Changes" Background="#2E5E87" Margin="8,3,0,3" Click="Save_Click"/></StackPanel>
+ </Grid>
+</Window>

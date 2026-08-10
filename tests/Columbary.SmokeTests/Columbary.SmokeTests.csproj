@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Columbary.Domain\Columbary.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Columbary.Application\Columbary.Application.csproj" />
+    <ProjectReference Include="..\..\src\Columbary.Infrastructure\Columbary.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

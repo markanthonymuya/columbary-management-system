@@ -1,0 +1,32 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.db
+*.db-shm
+*.db-wal
+*.cmbak
+*.pfx
+*.p12
+*.cer
+artifacts/
+
+# Local application data and verified backups
+*.sqlite
+*.sqlite3
+*.bak
+*.cmbak
+
+# Local Google OAuth Desktop credential (never commit this file)
+src/Columbary.Desktop/google-oauth-client.json
+
+# Generated packages, manuals, imports, and QA workspaces
+output/
+outputs/
+tmp/
+work/
+
+# Codex/local-agent workspace metadata
+.codex/
+.agents/

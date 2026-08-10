@@ -1,0 +1,24 @@
+<Window x:Class="Columbary.Desktop.VoucherEditWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Edit Saved Voucher" Height="650" Width="590" WindowStartupLocation="CenterOwner" Background="#F4F6F9">
+ <Grid Margin="24">
+  <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <ScrollViewer>
+   <StackPanel>
+    <TextBlock x:Name="TitleText" Text="Edit Saved Voucher" FontSize="24" FontWeight="SemiBold" Foreground="#17324D"/>
+    <TextBlock Text="Changes are retained under the original record and audit trail." Foreground="#667684" Margin="0,3,0,16"/>
+    <TextBlock Text="Voucher number"/><TextBox x:Name="NumberBox"/>
+    <TextBlock Text="Date" Margin="0,8,0,0"/><DatePicker x:Name="DateBox"/>
+    <StackPanel x:Name="DepositFields"><TextBlock Text="Deposit type" Margin="0,8,0,0"/><TextBox x:Name="DepositTypeBox"/><TextBlock Text="Destination / Bank" Margin="0,8,0,0"/><TextBox x:Name="DestinationBox"/><TextBlock Text="Proof reference" Margin="0,8,0,0"/><TextBox x:Name="ProofBox"/></StackPanel>
+    <StackPanel x:Name="CashFields"><TextBlock Text="Payee" Margin="0,8,0,0"/><TextBox x:Name="PayeeBox"/><ComboBox x:Name="AccountBox" DisplayMemberPath="Display" Visibility="Collapsed"/><TextBlock Text="Check number" Margin="0,8,0,0"/><TextBox x:Name="CheckBox"/><TextBlock Text="Bank account" Margin="0,8,0,0"/><TextBox x:Name="BankBox"/></StackPanel>
+    <TextBlock x:Name="AmountLabel" Text="Amount" Margin="0,8,0,0"/><TextBox x:Name="AmountBox"/>
+    <TextBlock x:Name="DetailsLabel" Text="Remarks / Particulars" Margin="0,8,0,0"/><TextBox x:Name="DetailsBox" Height="70" AcceptsReturn="True" TextWrapping="Wrap"/>
+   </StackPanel>
+  </ScrollViewer>
+  <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+   <Button x:Name="CancelDocumentButton" Content="Mark as Cancelled" Width="145" Background="#A23B32" Click="CancelDocument_Click"/>
+   <Button x:Name="DeleteButton" Content="Delete Record" Width="125" Background="#7A2E29" Margin="8,3,0,3" Click="Delete_Click"/>
+   <Button x:Name="ReprintCheckButton" Content="Reprint Check" Width="125" Background="#B77900" Margin="8,3,0,3" Click="ReprintCheck_Click"/>
+   <Button Content="Save" Width="110" IsDefault="True" Background="#26734D" Click="Save_Click"/>
+   <Button Content="Save and Print" Width="165" Background="#5B487A" Margin="8,3,0,3" Click="SavePrint_Click"/>
+  </StackPanel>
+ </Grid>
+</Window>

@@ -1,0 +1,36 @@
+<Window x:Class="Columbary.Desktop.VoucherEntryModal" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Prepare Voucher" Width="880" Height="720" MinWidth="760" MinHeight="600" WindowStartupLocation="CenterOwner" Background="#F4F6F9">
+ <Grid Margin="24"><Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel>
+   <TextBlock x:Name="HeadingText" FontSize="25" FontWeight="SemiBold" Foreground="#17324D"/>
+   <TextBlock x:Name="HelpText" Foreground="#667684" Margin="0,4,0,16" TextWrapping="Wrap"/>
+   <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="18"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <StackPanel><TextBlock Text="Voucher number *"/><TextBox x:Name="NumberBox" Style="{StaticResource Input}" FontWeight="Bold"/></StackPanel>
+    <StackPanel Grid.Column="2"><TextBlock Text="Date *"/><DatePicker x:Name="DateBox" Style="{StaticResource Input}"/></StackPanel>
+   </Grid>
+   <StackPanel x:Name="PayeePanel"><TextBlock Text="Payee *"/><TextBox x:Name="PayeeBox" Style="{StaticResource Input}"/></StackPanel>
+   <StackPanel x:Name="DepositPanel">
+    <TextBlock Text="Deposit type *"/><TextBox x:Name="DepositTypeBox" Style="{StaticResource Input}"/>
+    <TextBlock Text="Destination / Bank *"/><TextBox x:Name="DestinationBox" Style="{StaticResource Input}"/>
+    <TextBlock Text="Proof reference"/><TextBox x:Name="ProofBox" Style="{StaticResource Input}"/>
+    <TextBlock Text="Amount *"/><TextBox x:Name="DepositAmountBox" Style="{StaticResource Input}"/>
+    <TextBlock Text="Remarks"/><TextBox x:Name="RemarksBox" Style="{StaticResource Input}" Height="70" AcceptsReturn="True" TextWrapping="Wrap"/>
+   </StackPanel>
+   <StackPanel x:Name="CheckPanel">
+    <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="18"/><ColumnDefinition/></Grid.ColumnDefinitions>
+     <StackPanel><TextBlock Text="Check number"/><TextBox x:Name="CheckNumberBox" Style="{StaticResource Input}"/></StackPanel>
+     <StackPanel Grid.Column="2"><TextBlock Text="Bank account"/><TextBox x:Name="BankBox" Style="{StaticResource Input}"/></StackPanel>
+    </Grid>
+   </StackPanel>
+   <StackPanel x:Name="BreakdownPanel">
+    <TextBlock Text="Debit Breakdown" FontSize="17" FontWeight="SemiBold" Foreground="#17324D"/>
+    <DataGrid x:Name="BreakdownGrid" Height="260" AutoGenerateColumns="False" CanUserAddRows="False" Margin="0,7,0,5">
+     <DataGrid.Columns><DataGridTextColumn Header="Description" Binding="{Binding Description,UpdateSourceTrigger=PropertyChanged}" Width="*"/><DataGridComboBoxColumn x:Name="AccountColumn" Header="Debit Account — type code" SelectedValueBinding="{Binding AccountCode,UpdateSourceTrigger=PropertyChanged}" SelectedValuePath="Code" DisplayMemberPath="Display" EditingElementStyle="{StaticResource AccountCodeEditingComboBoxStyle}" Width="285"/><DataGridTextColumn Header="Amount" Binding="{Binding Amount,UpdateSourceTrigger=PropertyChanged,StringFormat=N2}" Width="120"/></DataGrid.Columns>
+    </DataGrid>
+    <WrapPanel><Button Content="Add Expense Line" Background="#2E5E87" Foreground="White" Click="AddLine_Click"/><Button Content="Remove Selected Line" Margin="8,3,0,3" Click="RemoveLine_Click"/></WrapPanel>
+    <TextBlock x:Name="TotalText" HorizontalAlignment="Right" FontSize="17" FontWeight="Bold" Foreground="#17324D" Margin="0,5,0,8"/>
+   </StackPanel>
+  </StackPanel></ScrollViewer>
+  <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right"><Button Content="Save" MinWidth="110" HorizontalContentAlignment="Center" Background="#2E5E87" Click="Save_Click"/><Button Content="Save and Print" MinWidth="150" HorizontalContentAlignment="Center" Background="#26734D" Margin="8,3,0,3" Click="SavePrint_Click"/></StackPanel>
+ </Grid>
+</Window>

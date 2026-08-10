@@ -1,0 +1,15 @@
+using System.Windows;using System.Windows.Controls;using Columbary.Application;
+namespace Columbary.Desktop;
+public partial class IntermentRecordsWindow:Window
+{
+ private readonly ICoreRecordsService _records;private readonly AuthenticatedUser _user;private IntermentRecordItem? _selected;public bool RecordsChanged{get;private set;}
+ public IntermentRecordsWindow(ICoreRecordsService records,AuthenticatedUser user,string? initialSearch=null){_records=records;_user=user;InitializeComponent();SearchBox.Text=initialSearch??"";Title="Manage Inurnment Records";Loaded+=async(_,_)=>await RefreshAsync();}
+ private async Task RefreshAsync(){var rows=await _records.GetIntermentRecordsAsync(SearchBox.Text);RecordsGrid.ItemsSource=rows;StatusText.Text=$"{rows.Count:N0} interment record(s).";}
+ private void RecordsGrid_SelectionChanged(object sender,SelectionChangedEventArgs e){if(RecordsGrid.SelectedItem is not IntermentRecordItem x)return;_selected=x;NameBox.Text=x.InterredName;ScheduledBox.SelectedDate=x.ScheduledDate?.ToDateTime(TimeOnly.MinValue);ScheduledTimeBox.Text=x.ScheduledTime?.ToString("h:mm tt")??"";ActualBox.SelectedDate=x.IntermentDate?.ToDateTime(TimeOnly.MinValue);RemarksBox.Text=x.Remarks??"";}
+ private async void Search_Click(object sender,RoutedEventArgs e){try{await RefreshAsync();}catch(Exception ex){Show(ex);}}
+ private async void Save_Click(object sender,RoutedEventArgs e){try{if(_selected is null)throw new InvalidOperationException("Select an interment record.");var scheduled=Date(ScheduledBox);await _records.UpdateIntermentAsync(new(_selected.Id,NameBox.Text,scheduled,Time(ScheduledTimeBox.Text,scheduled),Date(ActualBox),RemarksBox.Text),_user);RecordsChanged=true;await RefreshAsync();StatusText.Text="Interment record updated.";}catch(Exception ex){Show(ex);}}
+ private async void Delete_Click(object sender,RoutedEventArgs e){try{if(_selected is null)throw new InvalidOperationException("Select an interment record.");var reason=new TextPromptWindow("Delete Interment Record","Reason for deletion") {Owner=this};if(reason.ShowDialog()!=true)return;if(MessageBox.Show($"Delete the interment record for {_selected.InterredName}?\n\nThe deletion will remain in the audit trail.","Confirm deletion",MessageBoxButton.YesNo,MessageBoxImage.Warning)!=MessageBoxResult.Yes)return;await _records.DeleteIntermentAsync(_selected.Id,reason.Value,_user);RecordsChanged=true;_selected=null;await RefreshAsync();StatusText.Text="Interment record deleted and audited.";}catch(Exception ex){Show(ex);}}
+ private static DateOnly? Date(DatePicker picker)=>picker.SelectedDate is {} x?DateOnly.FromDateTime(x):null;
+ private static TimeOnly? Time(string? value,DateOnly? date){if(date is null||string.IsNullOrWhiteSpace(value))return null;if(TimeOnly.TryParse(value,out var time))return time;throw new InvalidOperationException("Enter the scheduled time in a format such as 9:30 AM or 14:30.");}
+ private static void Show(Exception ex)=>MessageBox.Show(ex.Message,"Interment Records",MessageBoxButton.OK,MessageBoxImage.Warning);
+}

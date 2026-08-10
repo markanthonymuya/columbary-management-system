@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><RootNamespace>Columbary.Domain</RootNamespace></PropertyGroup>
+</Project>

@@ -1,0 +1,43 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Columbary.Domain", "src\Columbary.Domain\Columbary.Domain.csproj", "{A21D4766-7F0E-4EB2-B8CB-4C6202990F01}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Columbary.Application", "src\Columbary.Application\Columbary.Application.csproj", "{D670DB3D-EC2B-4BF3-A50A-919FC7B4CC02}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Columbary.Infrastructure", "src\Columbary.Infrastructure\Columbary.Infrastructure.csproj", "{FCB4991A-809D-41F5-A555-EF290D6AB003}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Columbary.Desktop", "src\Columbary.Desktop\Columbary.Desktop.csproj", "{210B348C-A2BC-4389-94D2-C2EC282F3404}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Columbary.SmokeTests", "tests\Columbary.SmokeTests\Columbary.SmokeTests.csproj", "{DF43256F-CE89-49A3-9594-347B0B0E8505}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A21D4766-7F0E-4EB2-B8CB-4C6202990F01}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A21D4766-7F0E-4EB2-B8CB-4C6202990F01}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A21D4766-7F0E-4EB2-B8CB-4C6202990F01}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A21D4766-7F0E-4EB2-B8CB-4C6202990F01}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D670DB3D-EC2B-4BF3-A50A-919FC7B4CC02}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D670DB3D-EC2B-4BF3-A50A-919FC7B4CC02}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D670DB3D-EC2B-4BF3-A50A-919FC7B4CC02}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D670DB3D-EC2B-4BF3-A50A-919FC7B4CC02}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FCB4991A-809D-41F5-A555-EF290D6AB003}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FCB4991A-809D-41F5-A555-EF290D6AB003}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FCB4991A-809D-41F5-A555-EF290D6AB003}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FCB4991A-809D-41F5-A555-EF290D6AB003}.Release|Any CPU.Build.0 = Release|Any CPU
+		{210B348C-A2BC-4389-94D2-C2EC282F3404}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{210B348C-A2BC-4389-94D2-C2EC282F3404}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{210B348C-A2BC-4389-94D2-C2EC282F3404}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{210B348C-A2BC-4389-94D2-C2EC282F3404}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DF43256F-CE89-49A3-9594-347B0B0E8505}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DF43256F-CE89-49A3-9594-347B0B0E8505}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DF43256F-CE89-49A3-9594-347B0B0E8505}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DF43256F-CE89-49A3-9594-347B0B0E8505}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

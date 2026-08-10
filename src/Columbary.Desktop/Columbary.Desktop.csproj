@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>Columbary Management System</AssemblyName>
+    <Product>Columbary Management System</Product>
+    <Company>Diocesan Shrine and Parish of Our Lady of Fatima</Company>
+    <Description>Columbary donor, niche, inurnment, receipt, voucher, and accounting management system.</Description>
+    <Version>2.16.0</Version>
+    <AssemblyVersion>2.16.0.0</AssemblyVersion>
+    <FileVersion>2.16.0.0</FileVersion>
+    <InformationalVersion>Version 2 - Milestone 16</InformationalVersion>
+    <Copyright>Copyright © Diocesan Shrine and Parish of Our Lady of Fatima</Copyright>
+    <ApplicationIcon>Assets\main-app-icon.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Assets\app-icon.ico" />
+    <Resource Include="Assets\main-app-icon.ico" />
+    <ProjectReference Include="..\Columbary.Domain\Columbary.Domain.csproj" />
+    <ProjectReference Include="..\Columbary.Application\Columbary.Application.csproj" />
+    <ProjectReference Include="..\Columbary.Infrastructure\Columbary.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="Exists('google-oauth-client.json')">
+    <Content Include="google-oauth-client.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+</Project>
