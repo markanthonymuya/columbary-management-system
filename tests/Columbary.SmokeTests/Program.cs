@@ -49,6 +49,8 @@ try
 {
     var initializer = new DatabaseInitializer(databasePath);
     await initializer.InitializeAsync();
+    try { await new AccountingService(databasePath).EnsureReadyAsync(); }
+    catch (Exception exception) { failures.Add($"Accounting startup migration failed: {exception.Message}"); }
     var sequences = new SqliteDocumentSequenceRepository(databasePath);
     Check(await sequences.PeekNextAsync(DocumentType.AcknowledgementReceipt) == 1,
         "SQLite document sequence did not initialize at 00001.");
